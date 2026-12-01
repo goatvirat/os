@@ -3,39 +3,59 @@
 using namespace std;
 
 int main() {
-    int n = 5, m = 3;
+    int n, m;
 
-    int allocation[5][3] = {
-        {0, 1, 0},
-        {2, 0, 0},
-        {3, 0, 2},
-        {2, 1, 1},
-        {0, 0, 2}
-    };
+    cout << "Enter number of processes: ";
+    cin >> n;
 
-    int maxNeed[5][3] = {
-        {7, 5, 3},
-        {3, 2, 2},
-        {9, 0, 2},
-        {2, 2, 2},
-        {4, 3, 3}
-    };
+    cout << "Enter number of resources: ";
+    cin >> m;
 
-    int available[3] = {3, 3, 2};
-    int need[5][3];
-    int finish[5] = {0};
-    int safeSequence[5];
+    int allocation[10][10], maxNeed[10][10];
+    int available[10], need[10][10];
+    int finish[10] = {0};
+    int safeSequence[10];
 
-    // Calculate Need
+    // Input Allocation Matrix
+    cout << "\nEnter Allocation Matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cin >> allocation[i][j];
+        }
+    }
+
+    // Input Maximum Matrix
+    cout << "\nEnter Max Matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cin >> maxNeed[i][j];
+        }
+    }
+
+    // Input Available Resources
+    cout << "\nEnter Available Resources:\n";
+    for (int j = 0; j < m; j++) {
+        cin >> available[j];
+    }
+
+    // Calculate Need Matrix
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < m; j++) {
             need[i][j] = maxNeed[i][j] - allocation[i][j];
         }
     }
 
+    cout << "\nNeed Matrix:\n";
+    for (int i = 0; i < n; i++) {
+        for (int j = 0; j < m; j++) {
+            cout << need[i][j] << " ";
+        }
+        cout << endl;
+    }
+
     int count = 0;
 
-    // Check safe sequence
+    // Safety Algorithm
     while (count < n) {
         bool found = false;
 
@@ -64,12 +84,12 @@ int main() {
         }
 
         if (!found) {
-            cout << "System is NOT in safe state";
+            cout << "\nSystem is NOT in safe state.\n";
             return 0;
         }
     }
 
-    cout << "System is in SAFE state\n";
+    cout << "\nSystem is in SAFE state.\n";
     cout << "Safe Sequence: ";
 
     for (int i = 0; i < n; i++) {
